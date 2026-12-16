@@ -8,8 +8,7 @@ in its own format, then delegates to these helpers for standardization.
 from __future__ import annotations
 
 import logging
-import math
-from datetime import date, datetime
+from datetime import date
 from typing import Any
 
 logger = logging.getLogger(__name__)
@@ -68,7 +67,6 @@ def compute_skew_metrics(
         return {"put_wing": None, "atm": None, "call_wing": None, "skew_25d": None}
 
     atm_idx = find_atm_strike_idx(strikes, spot)
-    n = len(strikes)
 
     # Put wing: ~25-delta put (roughly 85-90% of spot)
     put_target = spot * 0.90
